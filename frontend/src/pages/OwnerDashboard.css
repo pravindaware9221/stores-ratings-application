@@ -1,0 +1,339 @@
+/* ========================================
+   OWNER DASHBOARD — Store Cards & Ratings
+   ======================================== */
+
+/* Stats Grid (reuses stat-card styles from AdminDashboard.css) */
+.owner-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+/* Store List */
+.owner-stores-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.owner-store-card {
+  padding: 0;
+  overflow: hidden;
+  animation: slideUp 0.5s ease-out backwards;
+  position: relative;
+}
+
+.owner-store-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-secondary);
+  opacity: 0;
+  transition: var(--transition-base);
+}
+
+.owner-store-card:hover::before {
+  opacity: 1;
+}
+
+.owner-store-card.expanded::before {
+  opacity: 1;
+  background: var(--gradient-primary);
+}
+
+/* Store Header */
+.owner-store-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6);
+  cursor: pointer;
+  transition: var(--transition-base);
+  gap: var(--space-4);
+}
+
+.owner-store-header:hover {
+  background: var(--bg-hover);
+}
+
+.owner-store-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.owner-store-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  background: var(--gradient-secondary);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2);
+}
+
+.owner-store-details {
+  min-width: 0;
+}
+
+.owner-store-details h3 {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.owner-store-email {
+  font-size: var(--font-xs);
+  color: var(--text-accent);
+}
+
+.owner-store-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-shrink: 0;
+}
+
+.owner-store-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.owner-rating-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.owner-rating-stars .star {
+  font-size: 1.1rem;
+}
+
+.owner-rating-value {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.owner-rating-count {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+}
+
+.owner-expand-btn {
+  background: var(--bg-tertiary);
+  border: var(--border-glass);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  transition: var(--transition-base);
+}
+
+.owner-expand-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+.owner-store-card.expanded .owner-expand-btn {
+  background: rgba(124, 58, 237, 0.15);
+  color: var(--accent-purple);
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+/* Store Address */
+.owner-store-address {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 0 var(--space-6) var(--space-4);
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.owner-address-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Ratings Section */
+.owner-ratings-section {
+  padding: 0 var(--space-6) var(--space-6);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.owner-ratings-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  margin-bottom: var(--space-5);
+}
+
+.owner-ratings-title {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.owner-ratings-title::before {
+  content: '💬';
+  font-size: 1rem;
+}
+
+/* Ratings List */
+.owner-ratings-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.owner-rating-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-md);
+  transition: var(--transition-base);
+  gap: var(--space-4);
+}
+
+.owner-rating-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.owner-rating-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.owner-rating-avatar {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: white;
+}
+
+.owner-rating-user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.owner-rating-name {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.owner-rating-email {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.owner-rating-stars-small {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.owner-rating-stars-small .star {
+  font-size: 0.9rem;
+}
+
+.owner-rating-value-small {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  min-width: 28px;
+  text-align: right;
+}
+
+/* No Ratings State */
+.owner-no-ratings {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  justify-content: center;
+}
+
+.owner-no-ratings span {
+  font-size: 1.5rem;
+}
+
+.owner-no-ratings p {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .owner-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .owner-store-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .owner-store-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .owner-rating-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .owner-rating-stars-small {
+    align-self: flex-end;
+  }
+}
